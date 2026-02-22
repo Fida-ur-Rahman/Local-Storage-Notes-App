@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage Notes App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-sticky-note"></i> Local Notes</h1>
+            <p>Save your notes directly in your browser. Your notes are automatically saved and will persist even after you close the browser.</p>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <i class="fas fa-database"></i>
+                    <span>Storage: <span id="storageStatus">Local Storage</span></span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Total Notes: <span id="totalNotes">0</span></span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-save"></i>
+                    <span>Last Saved: <span id="lastSaved">Never</span></span>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-container">
+            <!-- Note Editor Section -->
+            <div class="editor-container">
+                <div class="editor-card">
+                    <h2><i class="fas fa-edit"></i> Create/Edit Note</h2>
+                    
+                    <div class="form-group">
+                        <label for="noteTitle">Note Title</label>
+                        <input type="text" id="noteTitle" placeholder="Enter note title...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="noteContent">Note Content</label>
+                        <textarea id="noteContent" placeholder="Start typing your note here..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Note Color</label>
+                        <div class="color-options">
+                            <div class="color-option active" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                            <div class="color-option" style="background-color: #ffebee;" data-color="#ffebee"></div>
+                            <div class="color-option" style="background-color: #e8f5e9;" data-color="#e8f5e9"></div>
+                            <div class="color-option" style="background-color: #e3f2fd;" data-color="#e3f2fd"></div>
+                            <div class="color-option" style="background-color: #f3e5f5;" data-color="#f3e5f5"></div>
+                            <div class="color-option" style="background-color: #fff8e1;" data-color="#fff8e1"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button id="saveNote" class="btn-save">
+                            <i class="fas fa-save"></i> Save Note
+                        </button>
+                        <button id="clearNote" class="btn-clear">
+                            <i class="fas fa-eraser"></i> Clear Form
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Notes List Section -->
+            <div class="notes-container">
+                <div class="notes-header">
+                    <h2><i class="fas fa-list"></i> Your Notes</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchNotes" placeholder="Search notes...">
+                    </div>
+                </div>
+                
+                <div id="notesList" class="notes-list">
+                    <!-- Notes will be dynamically inserted here -->
+                    <div class="empty-notes" id="emptyNotes">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>No notes yet</h3>
+                        <p>Create your first note using the form on the left!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>Local Storage Notes App</strong> - Your notes are saved in your browser's local storage.</p>
+            <p>To clear all notes, clear your browser data for this site.</p>
+        </footer>
+    </div>
+</body>
+<script src="Noteapp.js"></script>
+</html>
